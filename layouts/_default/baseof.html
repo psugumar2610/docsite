@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang | default "en" }}" data-theme="light" style="--accent: {{ .Site.Params.primaryColor | default "#6658e8" }}"><head>{{ partial "head.html" . }}</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>{{ partial "header.html" . }}
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div><div class="mobile-backdrop" id="mobile-backdrop"></div>
+<div class="shell">{{ partial "sidebar.html" . }}<main id="main-content" class="main-content" tabindex="-1">{{ block "main" . }}{{ end }}</main>{{ partial "toc.html" . }}</div>
+{{ partial "footer.html" . }}<button class="back-top" id="back-top" aria-label="Back to top" title="Back to top">↑</button><script src="{{ "js/site.js" | relURL }}" defer></script></body></html>

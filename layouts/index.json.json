@@ -1,0 +1,1 @@
+{{- $pages := where .Site.RegularPages "Section" "docs" -}}{{- $items := slice -}}{{- range $pages -}}{{- $items = $items | append (dict "title" .Title "description" .Description "url" .RelPermalink "section" .CurrentSection.LinkTitle "content" (.Plain | htmlUnescape | plainify | truncate 1600)) -}}{{- end -}}{{- dict "pages" $items | jsonify -}}

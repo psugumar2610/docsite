@@ -1,0 +1,1 @@
+{{ $type := .Get "type" | default "note" }}<aside class="callout callout-{{ $type }}"><span class="callout-icon" aria-hidden="true">{{ if eq $type "warning" }}⚠{{ else if eq $type "tip" }}✦{{ else if eq $type "danger" }}!{{ else }}ⓘ{{ end }}</span><div>{{ with .Get "title" }}<strong class="callout-title">{{ . }}</strong>{{ end }}{{ .Inner | markdownify }}</div></aside>

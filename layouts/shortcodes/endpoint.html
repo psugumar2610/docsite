@@ -1,0 +1,1 @@
+{{ $method := .Get "method" | upper }}<section class="api-endpoint"><div class="endpoint-heading"><span class="method-badge method-{{ lower $method }}">{{ $method }}</span><code>{{ .Get "path" }}</code></div>{{ with .Get "summary" }}<p class="endpoint-summary">{{ . }}</p>{{ end }}{{ .Inner | markdownify }}</section>

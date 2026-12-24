@@ -1,0 +1,31 @@
+baseURL = 'https://docs.example.com/'
+title = 'NovaCore Documentation'
+languageCode = 'en-us'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+[params]
+companyName = 'NovaTech Solutions'
+description = 'Guides and API reference for the NovaCore Platform.'
+version = '2.4.0'
+logo = '/images/novacore-mark.svg'
+favicon = '/images/favicon.svg'
+primaryColor = '#6658e8'
+contactEmail = 'docs@novatech.example'
+copyright = '© 2026 NovaTech Solutions. Demo content.'
+privacyURL = '/privacy/'
+termsURL = '/terms/'
+[params.social]
+github = 'https://github.com/example/novacore-docs'
+linkedin = 'https://www.linkedin.com/company/example'
+[markup]
+[markup.goldmark.renderer]
+unsafe = true
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = false
+[markup.highlight]
+style = 'github'
+lineNos = false
+[outputs]
+home = ['HTML', 'JSON']

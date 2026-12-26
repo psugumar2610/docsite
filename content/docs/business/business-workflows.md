@@ -16,6 +16,6 @@ A duplicate external reference is resolved with the account owner; operators do 
 
 ## Subscription change
 
-![Subscription change sequence: an operator submits a change, the API verifies scope and state, an audit event is written, and the result returns with a request ID.](/images/subscription-workflow.svg)
+{{< image src="images/subscription-workflow.svg" alt="Subscription change sequence: an operator submits a change, the API verifies scope and state, an audit event is written, and the result returns with a request ID." >}}
 
 Pending subscriptions may be activated; cancelled subscriptions cannot be reactivated in this release. After a timeout, retry with the same idempotency key and check state.

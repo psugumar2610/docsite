@@ -12,15 +12,21 @@ const walk = async dir => (await Promise.all((await readdir(dir, { withFileTypes
 const files = await walk(output);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 const html = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])));
+const homeBody = html.get(path.join(output, 'index.html'));
+const canonicalMatch = homeBody.match(/rel=canonical href=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/);
+const basePath = new URL(canonicalMatch?.[1] ?? canonicalMatch?.[2] ?? canonicalMatch?.[3] ?? 'https://local.test/').pathname;
 const resolveLink = (source, href) => {
   if (href.startsWith('#')) return { target: source, hash: decodeURIComponent(href.slice(1)) };
   const parsed = new URL(href, 'https://local.test');
   if (parsed.origin !== 'https://local.test') return null;
-  let target = parsed.pathname.startsWith('/')
-    ? path.resolve(output, `.${decodeURIComponent(parsed.pathname)}`)
-    : path.resolve(path.dirname(source), decodeURIComponent(parsed.pathname));
+  const outputPath = basePath !== '/' && decodeURIComponent(parsed.pathname).startsWith(basePath)
+    ? decodeURIComponent(parsed.pathname).slice(basePath.length - 1)
+    : decodeURIComponent(parsed.pathname);
+  let target = outputPath.startsWith('/')
+    ? path.resolve(output, `.${outputPath}`)
+    : path.resolve(path.dirname(source), outputPath);
   if (!parsed.pathname) target = source;
-  else if (parsed.pathname.endsWith('/')) target = path.join(target, 'index.html');
+  else if (outputPath.endsWith('/')) target = path.join(target, 'index.html');
   return { target, hash: parsed.hash.slice(1) };
 };
 
@@ -29,7 +35,7 @@ for (const [source, body] of html) {
   assert.match(body, /<title(?:\s|>)/, `Page title missing in ${path.relative(output, source)}`);
   assert.match(body, /name=description|name="description"/, `SEO description missing in ${path.relative(output, source)}`);
   assert.match(body, /rel=canonical|rel="canonical"/, `Canonical URL missing in ${path.relative(output, source)}`);
-  for (const match of body.matchAll(/\bhref=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)) {
+  for (const match of body.matchAll(/\b(?:href|src)=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)) {
     const href = (match[1] ?? match[2] ?? match[3]).replaceAll('&amp;', '&');
     if (/^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
     const resolved = resolveLink(source, href);

@@ -119,7 +119,7 @@ Verify the environment and access scope first.
 Put image files in `static/images/`. In Markdown, refer to them from the site root:
 
 ```markdown
-![Description of the diagram](/images/system-overview.png)
+{{</* image src="images/system-overview.png" alt="Description of the diagram" */>}}
 ```
 
 Use descriptive alt text so readers using screen readers can understand the image. Keep images reasonably small so pages load quickly. You can also use relative page resources by placing an image beside an `index.md` page and linking to its filename.

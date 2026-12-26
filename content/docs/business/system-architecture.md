@@ -6,7 +6,7 @@ weight: 30
 
 NovaCore uses a service-oriented design with a web console, versioned REST edge, domain services, and managed persistence.
 
-![NovaCore system context diagram showing console and partner requests passing through the API gateway to domain services, storage, and monitoring.](/images/system-architecture.svg)
+{{< image src="images/system-architecture.svg" alt="NovaCore system context diagram showing console and partner requests passing through the API gateway to domain services, storage, and monitoring." >}}
 
 ## Request path
 
